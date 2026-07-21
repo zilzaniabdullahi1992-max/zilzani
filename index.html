@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zilzani Abdullahi — Education Officer &amp; AI Researcher</title>
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;       /* deep indigo — Hausa dye tradition, night ledger */
+    --ink-soft:#3C4F73;
+    --paper:#F3ECDD;     /* aged ledger paper */
+    --paper-line:#DCCFAF;
+    --gold:#B98328;      /* ochre / brass seal */
+    --gold-deep:#8C611C;
+    --ruled:#C9BB99;
+    --white:#FBF8F1;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#DDD3BC;
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--ink);
+  }
+  /* ===== FIXED LAYOUT ===== */
+  /* This page uses a classic fixed-width layout: one exact pixel width,
+     centered on the browser, that does not reflow at smaller screens. */
+  .page{
+    width:1040px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 0 0 1px var(--paper-line), 0 40px 80px rgba(27,42,74,0.25);
+    position:relative;
+  }
+  .page::before{
+    content:"";
+    position:absolute; top:0; left:56px; width:1px; bottom:0;
+    background:rgba(185,131,40,0.25);
+  }
+
+  /* ---- header / dossier tab ---- */
+  header.record-head{
+    background:var(--ink);
+    color:var(--white);
+    padding:46px 70px 40px 90px;
+    position:relative;
+  }
+  .tab{
+    position:absolute; top:0; right:70px;
+    background:var(--gold);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:8px 16px;
+    box-shadow:0 4px 10px rgba(0,0,0,.25);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:64px;
+    line-height:1.02;
+    letter-spacing:-.01em;
+  }
+  .role-line{
+    margin-top:16px;
+    font-size:17px;
+    color:#D9DFEE;
+    max-width:620px;
+    line-height:1.55;
+  }
+  .meta-row{
+    margin-top:26px;
+    display:flex;
+    gap:34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#B9C2DA;
+  }
+  .meta-row span b{ color:var(--white); display:block; font-size:12px; margin-bottom:3px; letter-spacing:.05em;}
+
+  /* ---- section shell ---- */
+  section{
+    padding:44px 70px 44px 90px;
+    border-bottom:1px solid var(--ruled);
+    position:relative;
+  }
+  section:last-of-type{border-bottom:none;}
+  .sec-index{
+    position:absolute; left:34px; top:48px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--gold-deep);
+    writing-mode:vertical-rl;
+    letter-spacing:.15em;
+  }
+  h2.sec-title{
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .sec-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:26px;
+  }
+
+  /* ---- about ---- */
+  .about-grid{
+    display:flex;
+    gap:50px;
+  }
+  .about-grid p{
+    font-size:15.5px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    max-width:560px;
+  }
+  .stamp{
+    flex-shrink:0;
+    width:150px; height:150px;
+    border:2px solid var(--gold-deep);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    transform:rotate(-6deg);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--gold-deep);
+    line-height:1.5;
+    padding:14px;
+  }
+  .stamp b{display:block; font-family:'Fraunces', serif; font-size:15px; color:var(--ink); font-weight:600; margin-bottom:4px;}
+
+  /* ---- timeline (education) ---- */
+  .ledger{ width:100%; border-collapse:collapse; }
+  .ledger tr{ border-bottom:1px dashed var(--ruled); }
+  .ledger tr:last-child{ border-bottom:none; }
+  .ledger td{ padding:14px 10px; font-size:14.5px; vertical-align:top; }
+  .ledger td.yr{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--gold-deep);
+    white-space:nowrap;
+    width:150px;
+  }
+  .ledger td.inst{ font-weight:600; color:var(--ink); }
+  .ledger td.deg{ color:var(--ink-soft); }
+
+  /* ---- experience cards ---- */
+  .role-card{
+    margin-bottom:26px;
+    padding-left:18px;
+    border-left:3px solid var(--gold);
+  }
+  .role-card h3{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .role-card .place{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold-deep);
+    margin:3px 0 10px;
+  }
+  .role-card ul{ padding-left:18px; }
+  .role-card li{ font-size:14px; color:var(--ink-soft); line-height:1.7; }
+
+  /* ---- skills ---- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px 30px;
+  }
+  .skill-item{
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid var(--paper-line);
+    padding:8px 0;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .skill-item .dot-row{ display:flex; gap:4px; }
+  .skill-item .dot{ width:6px; height:6px; border-radius:50%; background:var(--paper-line); }
+  .skill-item .dot.on{ background:var(--gold); }
+
+  /* ---- projects ---- */
+  .project{
+    display:flex;
+    gap:24px;
+    margin-bottom:24px;
+    background:var(--white);
+    border:1px solid var(--paper-line);
+    padding:22px 26px;
+  }
+  .project .num{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--paper-line);
+    flex-shrink:0;
+  }
+  .project h3{ font-family:'Fraunces', serif; font-size:18px; font-weight:600; margin-bottom:4px;}
+  .project .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--gold-deep);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:8px;
+    display:block;
+  }
+  .project p{ font-size:14px; color:var(--ink-soft); line-height:1.7; }
+
+  /* ---- interests ---- */
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:7px 14px;
+    border:1px solid var(--gold-deep);
+    color:var(--gold-deep);
+  }
+
+  /* ---- footer / contact ---- */
+  footer{
+    background:var(--ink);
+    color:var(--white);
+    padding:40px 70px 34px 90px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+  }
+  footer h2{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  footer .contact-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:#D9DFEE;
+    line-height:2;
+  }
+  footer .contact-line a{ color:var(--gold); text-decoration:none; }
+  footer .referees{
+    font-size:11.5px;
+    color:#8C97B5;
+    text-align:right;
+    line-height:1.8;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  footer .referees b{ color:#D9DFEE; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="record-head">
+    <div class="tab">File No. LMPS&#8209;001</div>
+    <div class="eyebrow">Curriculum Vitae · Tsafe, Zamfara State</div>
+    <h1 class="name">Zilzani<br>Abdullahi</h1>
+    <p class="role-line">Education Officer &amp; Examination Officer at Lugu Marina Primary School, M.Sc. Artificial Intelligence candidate at Ahmadu Bello University, and founder of Fadama Guys Livestock.</p>
+    <div class="meta-row">
+      <span><b>Based in</b>Tsafe, Zamfara State, Nigeria</span>
+      <span><b>Email</b>zilzaniabdullahitsafe@gmail.com</span>
+      <span><b>Phone</b>+234 806 531 3589</span>
+      <span><b>Languages</b>English &amp; Hausa</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-index">ABOUT</div>
+    <h2 class="sec-title">Profile</h2>
+    <div class="sec-sub">01 — Summary</div>
+    <div class="about-grid">
+      <p>I work at the intersection of the classroom and the codebase. By day I manage pupils' records and examinations at Lugu Marina Primary School; alongside that I build software — school management systems, mobile apps — and I'm now extending that into artificial intelligence research through my M.Sc. at Ahmadu Bello University, Zaria. I also run Fadama Guys Livestock, a livestock business rooted in my home community.</p>
+      <div class="stamp"><span><b>ABU Zaria</b>B.Sc. Computer Science<br>M.Sc. Artificial Intelligence<br>2021 — Present</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-index">RECORD</div>
+    <h2 class="sec-title">Education</h2>
+    <div class="sec-sub">02 — Institutions &amp; Qualifications</div>
+    <table class="ledger">
+      <tr><td class="yr">2025 — Date</td><td class="inst">Ahmadu Bello University, Zaria</td><td class="deg">M.Sc. Artificial Intelligence (in progress)</td></tr>
+      <tr><td class="yr">2021 — 2025</td><td class="inst">Ahmadu Bello University, Zaria</td><td class="deg">B.Sc. Computer Science</td></tr>
+      <tr><td class="yr">2011 — 2013</td><td class="inst">Zamfara State College of Education, Maru</td><td class="deg">Nigeria Certificate in Education (NCE)</td></tr>
+      <tr><td class="yr">2005 — 2011</td><td class="inst">Government Day Secondary School, Tsafe</td><td class="deg">Senior Secondary School Certificate (SSCE)</td></tr>
+      <tr><td class="yr">1999 — 2005</td><td class="inst">Mazawaje Model Primary School, Tsafe</td><td class="deg">First School Leaving Certificate (FSLC)</td></tr>
+      <tr><td class="yr">Certificates</td><td class="inst">NCAIR · International Institute of Online Education</td><td class="deg">Python Programming · AI in Medicine</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-index">DUTY</div>
+    <h2 class="sec-title">Work Experience</h2>
+    <div class="sec-sub">03 — Roles &amp; Responsibilities</div>
+
+    <div class="role-card">
+      <h3>Education Officer (Grade Level 10)</h3>
+      <div class="place">Lugu Marina Primary School</div>
+      <ul>
+        <li>Teaching and classroom management</li>
+        <li>Preparing lesson plans and instructional materials</li>
+        <li>Assessing and evaluating pupils' academic performance</li>
+        <li>Maintaining pupils' academic records and supervising classroom discipline</li>
+        <li>Providing guidance and mentoring to learners</li>
+      </ul>
+    </div>
+
+    <div class="role-card">
+      <h3>Examination Officer</h3>
+      <div class="place">Lugu Marina Primary School</div>
+      <ul>
+        <li>Coordinating internal and external examinations</li>
+        <li>Preparing examination timetables and supervising administration</li>
+        <li>Processing and compiling examination results</li>
+        <li>Maintaining confidentiality of examination records</li>
+      </ul>
+    </div>
+
+    <div class="role-card">
+      <h3>Data Entry Officer</h3>
+      <div class="place">Records &amp; Reporting</div>
+      <ul>
+        <li>Entering, updating, and maintaining accurate records in databases</li>
+        <li>Verifying data for accuracy and completeness; preparing reports in Excel</li>
+        <li>Managing electronic documents and filing systems</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-index">SKILL</div>
+    <h2 class="sec-title">Computer Skills</h2>
+    <div class="sec-sub">04 — Working Proficiencies</div>
+    <div class="skill-grid">
+      <div class="skill-item">Microsoft Excel (Advanced) <div class="dot-row"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+      <div class="skill-item">Database Management <div class="dot-row"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div></div>
+      <div class="skill-item">Microsoft Word <div class="dot-row"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div></div>
+      <div class="skill-item">Data Entry &amp; Management <div class="dot-row"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+      <div class="skill-item">Microsoft PowerPoint <div class="dot-row"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div></div>
+      <div class="skill-item">Internet &amp; Email <div class="dot-row"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-index">BUILD</div>
+    <h2 class="sec-title">Software Development</h2>
+    <div class="sec-sub">05 — Selected Projects</div>
+
+    <div class="project">
+      <div class="num">01</div>
+      <div>
+        <span class="tag">School Management System</span>
+        <h3>DARUL HIKKIMA International College</h3>
+        <p>Designed and developed a complete school management application, with modules for student registration, staff management, and results processing, secured by role-based access control and a secure login system.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="num">02</div>
+      <div>
+        <span class="tag">Mobile Food Delivery App</span>
+        <h3>Maiduguri Kitchen App</h3>
+        <p>Built a mobile food delivery application with a user authentication and persistent login system, a modern interface, and backend database integration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-index">FIELD</div>
+    <h2 class="sec-title">Beyond the Classroom</h2>
+    <div class="sec-sub">06 — Interests &amp; Ventures</div>
+    <div class="chips">
+      <div class="chip">Fadama Guys Livestock</div>
+      <div class="chip">Artificial Intelligence Research</div>
+      <div class="chip">Software Development</div>
+      <div class="chip">Mobile App Development</div>
+      <div class="chip">Website Development</div>
+      <div class="chip">Educational Technology</div>
+      <div class="chip">Programming &amp; Data Analysis</div>
+      <div class="chip">Reading &amp; Research</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <h2>Let's work together</h2>
+      <div class="contact-line">
+        <a href="mailto:zilzaniabdullahitsafe@gmail.com">zilzaniabdullahitsafe@gmail.com</a><br>
+        +234 806 531 3589 &nbsp;/&nbsp; +234 803 457 2682<br>
+        Tsafe, Zamfara State, Nigeria
+      </div>
+    </div>
+    <div class="referees">
+      <b>Referees on request</b><br>
+      Project Supervisor · Postgraduate Coordinator · Coordinator
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
